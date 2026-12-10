@@ -1,6 +1,8 @@
 import torch
 from torch import nn
 
+from ch03.causal_attention import CausalAttention
+
 
 class MultiHeadAttention(nn.Module):
     mask: torch.Tensor
