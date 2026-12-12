@@ -33,9 +33,9 @@ class MultiHeadAttention(nn.Module):
         # Verteilung von d_out auf die Köpfe. Beispiel: d_out=4, num_heads=2
         # (b, num_tokens, d_out)  →  (b, num_tokens, num_heads, head_dim)
         # (2, 6, 4)               →  (2, 6, 2, 2)
-        keys = keys.view(b, num_tokens, self.num_heads, self.num_dim)
-        queries = queries.view(b, num_tokens, self.num_heads, self.num_dim)
-        values = values.view(b, num_tokens, self.num_heads, self.num_dim)
+        keys = keys.view(b, num_tokens, self.num_heads, self.head_dim)
+        queries = queries.view(b, num_tokens, self.num_heads, self.head_dim)
+        values = values.view(b, num_tokens, self.num_heads, self.head_dim)
 
         # Umsortieren von "pro Token alle Köpfe" zu "pro Kopf alle Tokens".
         # Beispiel: 3 Tokens, 2 Köpfe (A, B), head_dim=2
